@@ -1,0 +1,11 @@
+node_modules/
+.next/
+out/
+output/
+.DS_Store
+*.tsbuildinfo
+
+# Local environment files
+.env*
+!.env.example
+.vercel
