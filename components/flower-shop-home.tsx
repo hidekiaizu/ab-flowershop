@@ -9,11 +9,7 @@ type IconProps = { className?: string };
 const products = catalogProducts;
 
 const navigation = [
-  ["Summer sale", "#flowers"],
-  ["Occasions", "#occasions"],
   ["Flowers", "#flowers"],
-  ["Plants", "#occasions"],
-  ["Sympathy", "#occasions"],
   ["About", "#about"],
   ["Contact", "#contact"],
 ];
@@ -107,7 +103,7 @@ export function FlowerShopHome() {
           <button className="mobile-menu-button" type="button" onClick={() => setMenuOpen((open) => !open)} aria-expanded={menuOpen} aria-controls="mobile-nav"><span /><span /><span /><span className="sr-only">Toggle menu</span></button>
           <button className="wordmark" type="button" onClick={() => scrollTo("top")} aria-label="A and B Flower Shop home"><span>A &amp; B</span><small>Flower shop</small></button>
           <nav className="desktop-nav" aria-label="Primary navigation">
-            {navigation.map(([label, href]) => <a key={label} href={href}>{label}{label === "Occasions" || label === "Flowers" ? <span className="chevron" aria-hidden="true">⌄</span> : null}</a>)}
+            {navigation.map(([label, href]) => <a key={label} href={href}>{label}{label === "Flowers" ? <span className="chevron" aria-hidden="true">⌄</span> : null}</a>)}
           </nav>
           <div className="nav-actions">
             <button className="icon-button" type="button" onClick={() => setSearchOpen((open) => !open)} aria-expanded={searchOpen} aria-label="Search flowers"><SearchIcon /></button>
@@ -149,8 +145,6 @@ export function FlowerShopHome() {
         <div className="service-item"><LeafIcon /><div><h3>Fresh &amp; local</h3><p>We use the freshest flowers sourced from local growers.</p></div></div>
         <div className="service-item"><PhoneIcon /><div><h3>Customer care</h3><p>Need help? Call us anytime at <a href="tel:+12126757335">(212) 675-7335</a>.</p></div></div>
       </div></section>
-
-      <section id="occasions" className="occasion-section section-container"><div className="section-head"><div><p className="section-title">Shop by occasion</p><p className="section-subtitle">The right flowers for every feeling.</p></div><button className="view-link" type="button" onClick={() => scrollTo("flowers")}>Explore occasions <ArrowIcon /></button></div><div className="occasion-grid"><button type="button" className="occasion-card occasion-card-birthday" onClick={() => { setSearch("colorful"); setSelectedCategory("All flowers"); scrollTo("flowers"); }}><span>01</span><strong>Make it a<br /><em>celebration</em></strong><ArrowIcon /></button><button type="button" className="occasion-card occasion-card-love" onClick={() => { setSearch("roses"); setSelectedCategory("All flowers"); scrollTo("flowers"); }}><span>02</span><strong>Say it<br /><em>with love</em></strong><ArrowIcon /></button><button type="button" className="occasion-card occasion-card-just" onClick={() => { setSearch(""); setSelectedCategory("All flowers"); scrollTo("flowers"); }}><span>03</span><strong>Just because<br /><em>is enough</em></strong><ArrowIcon /></button></div></section>
 
       <section id="about" className="about-section"><div className="about-inner"><div><p className="eyebrow">Flowers with a point of view</p><h2>Made for the<br /><em>moments</em> that matter.</h2></div><p>From the first stem in the market to the last bow on your doorstep, A&amp;B makes flowers feel personal. Our designers work with the season, the feeling, and a little bit of imagination.</p><button className="text-link text-link-light" type="button" onClick={() => showToast("Our story page is coming soon")}>Read our story <ArrowIcon /></button></div></section>
 
